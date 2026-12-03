@@ -1,0 +1,15 @@
+services:
+  app:
+    image: pldubouilh/gossa:v1.1.2
+    ports:
+      - "8001:8001"
+    environment:
+      DATADIR: "/shared"
+      PORT: "8001"
+      HOST: "0.0.0.0"
+      READONLY: "false"
+      UID: "1000"
+      GID: "1000"
+    volumes:
+      - ./app-data:/shared
+    restart: unless-stopped
